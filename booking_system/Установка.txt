@@ -1,0 +1,21 @@
+# 1. Создаем виртуальное окружение
+python -m venv .venv
+source .venv/bin/activate
+
+# 2. Устанавливаем зависимости
+pip install -r requirements.txt
+
+# 3. Запускаем Docker контейнеры
+docker-compose up -d
+
+# 4. Ждем 30 секунд
+sleep 30
+
+# 5. Создаем таблицы
+python create_tables.py
+
+# 6. Запускаем API Service (в одном терминале)
+cd api-service && uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+
+# 7. В другом терминале запускаем Booking Service
+cd booking-service && python app.py
